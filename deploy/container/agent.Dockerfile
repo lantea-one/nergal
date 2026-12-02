@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS publish
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS publish
 WORKDIR /source
 COPY global.json Directory.Build.props ./
 COPY LICENSE scripts/collect-nuget-notices.py ./
@@ -17,7 +17,7 @@ RUN dotnet restore src/Nergal.Agent/Nergal.Agent.csproj --locked-mode \
 
 # Resolute supplies nftables 1.1.6 and setpriv. Pin both the AMD64 runtime
 # manifest and the signed Ubuntu archive used to resolve native dependencies.
-FROM mcr.microsoft.com/dotnet/runtime:10.0.15-resolute-amd64@sha256:93bc80d0108e8efb514bec6212e3ea83ca45abd611a88450f95d3ea3d1307115 AS runtime-base
+FROM mcr.microsoft.com/dotnet/runtime:10.0.15-resolute-amd64@sha256:73754bd6c41e03861c00849f5fa9116000c0c275378e1ffcf12a83070ba99e04 AS runtime-base
 RUN test "$(dpkg --print-architecture)" = amd64 \
     && printf '%s\n' \
         'Types: deb' \

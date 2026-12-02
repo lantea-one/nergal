@@ -1,4 +1,4 @@
-FROM mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:8c6edfb26c85153f236d26efebd9ad349aec403583f343f201ee67838b23658d AS build
+FROM mcr.microsoft.com/dotnet/sdk:10.0.404@sha256:046c6df62a10abcd536338aeefa0aba0faa63d028f35250e50ef62feb2a034db AS build
 WORKDIR /source
 COPY global.json Directory.Build.props ./
 COPY LICENSE scripts/collect-nuget-notices.py scripts/normalize-static-asset-endpoints.py ./
@@ -24,7 +24,7 @@ RUN if [ -n "$SOURCE_DATE_EPOCH" ]; then \
         /publish/web/Nergal.Web.staticwebassets.endpoints.json "$SOURCE_DATE_EPOCH"; \
     fi
 
-FROM mcr.microsoft.com/dotnet/aspnet:10.0.15@sha256:aac50ceef10391e78a899e3d2ccd00bbafa2dcb56ccf4586cbccf00edb84fc21
+FROM mcr.microsoft.com/dotnet/aspnet:10.0.15@sha256:8f53668f73aeeaa7a97b2306c11c982889bbb9e2f30f2054e791ebc42658aa1c
 # Docker populates fresh local named volumes with these directories and their
 # ownership. The application validates modes/ownership on subsequent starts.
 RUN install -d -o 1654 -g 1654 -m 0700 \
